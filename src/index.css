@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .dark body {
+    background-color: #08090D;
+    color: #F8FAFC;
+  }
+
+  html:not(.dark) body {
+    background-color: #F4F5F7;
+    color: #0F1117;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply backdrop-blur-xl border transition-all duration-300;
+  }
+
+  .dark .glass-card {
+    background: linear-gradient(155deg, rgba(17, 19, 26, 0.85), rgba(9, 11, 16, 0.72));
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 22px 55px -24px rgba(0, 0, 0, 0.82);
+  }
+
+  html:not(.dark) .glass-card {
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(15, 17, 23, 0.09);
+    box-shadow: 0 18px 42px -20px rgba(15, 17, 23, 0.14);
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-[#08090D] transition-all duration-300;
+    background: linear-gradient(135deg, #E8CC8F 0%, #D6B36A 55%, #B59249 100%);
+    box-shadow: 0 10px 30px -10px rgba(214, 179, 106, 0.5);
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 14px 36px -8px rgba(214, 179, 106, 0.68);
+  }
+
+  .btn-gold:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium border transition-all duration-200;
+  }
+
+  .dark .btn-ghost {
+    @apply border-white/15 bg-white/[0.04] text-white hover:bg-white/[0.09] hover:border-[#D6B36A]/50;
+  }
+
+  html:not(.dark) .btn-ghost {
+    @apply border-black/15 bg-white text-neutral-900 hover:border-[#D6B36A];
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors;
+  }
+
+  .dark .input-field {
+    @apply bg-[#11131A] border-white/10 text-white focus:border-[#D6B36A];
+  }
+
+  html:not(.dark) .input-field {
+    @apply bg-white border-black/15 text-neutral-900 focus:border-[#B59249];
+  }
+}
+
+.gold-text {
+  background: linear-gradient(135deg, #F6E7C1 0%, #D6B36A 52%, #AD873E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.32); }
+  100% { transform: scale(1); }
+}
+
+.animate-heart-pop {
+  animation: heartPop 0.35s ease;
+}
